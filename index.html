@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinExpert</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="formContainer">
+    <section class="login">
+      <div class="loginbox">
+        <form class="loginform">
+          <h3 class="firstheading">Welcome back</h3>
+          <span class="secondheading">Login to FinExpert</span>
+          <div class="inputgroup1">
+            <span>Username</span>
+            <input class="loginputOne" type="text" minlength="3" />
+          </div>
+          <div class="inputgroup2">
+            <span>Password</span>
+            <input class="loginputTwo" type="password" minlength="6" maxlength="12" />
+          </div>
+          <button type="submit" class="loginbtn">Login</button>
+          <p class="loglinkLine">
+            Don't have account?
+            <span class="gotoregister">Register here</span>
+          </p>
+        </form>
+      </div>
+    </section>
+    <section class="register">
+      <div class="registerbox">
+        <form class="registerform">
+          <h3 class="regfirstheading">Create Account</h3>
+          <span class="regsecondheading">Join FinExpert</span>
+          <div class="reginputgroup1">
+            <span>Choose a Username</span>
+            <input class="reginputOne" type="text" minlength="3" />
+          </div>
+          <div class="reginputgroup2">
+            <span>Password</span>
+            <input class="reginputTwo" type="password" minlength="6" maxlength="12" />
+          </div>
+          <button type="submit" class="registerbtn">Register</button>
+          <p class="reglinkLine">
+            Already have an account?<span class="gotologin">Login here</span>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <section class="mainContainer">
+    <aside class="leftpart">
+      <div class="leftone">
+        <i class="fa-solid fa-coins"></i>
+        <div class="leftoneContainer">
+          <h2 class="lftoC1">FinExpert</h2>
+          <p class="lftoC2">Enterprise Finance</p>
+        </div>
+      </div>
+      <div class="lefttwo">
+        <div class="leftinner">
+          <div class="lefttwoinner activeColour">
+            <i class="ri-dashboard-horizontal-fill" id="dashboard"></i>
+            <h3 class="dashHeading">Dashboard</h3>
+          </div>
+          <div class="lefttwonext">
+            <i class="ri-settings-4-fill" id="setting"></i>
+            <h3 class="settingIcon">Settings</h3>
+          </div>
+        </div>
+      </div>
+      <div class="leftthree">
+        <i id="plus" class="ri-add-line"></i>
+        <h3 class="addHeading">Add Transaction</h3>
+      </div>
+    </aside>
+    <div class="midrightPart">
+      <div class="sidebar">
+        <div class="leftsidebar"></div>
+        <div class="rightsidebar">
+          <div class="sidebarname">Log In</div>
+          <div class="logoutdiv">
+            <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+          </div>
+        </div>
+      </div>
+      <section class="rightPart">
+        <div class="rightHeading">
+          <h1 class="rh-part-1">Financial Overview</h1>
+          <p class="rh-part-2">Real-time tracking application</p>
+        </div>
+        <div class="cardsContainer">
+          <div class="card1">
+            <div class="card1img">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <p class="card1p">Current Balance</p>
+            <h3 class="card1h3">$0.00</h3>
+          </div>
+          <div class="card2">
+            <div class="card2img">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <p class="card2p">Total income</p>
+            <h3 class="card2h3">$0.00</h3>
+          </div>
+          <div class="card3">
+            <div class="card3img">
+              <i class="fa-solid fa-arrow-trend-down"></i>
+            </div>
+            <p class="card3p">Total expense</p>
+            <h3 class="card3h3">$0.00</h3>
+          </div>
+          <div class="card4">
+            <div class="card4img">
+              <i class="fa-solid fa-piggy-bank"></i>
+            </div>
+            <p class="card4p">Total transaction</p>
+            <h3 class="card4h3">0</h3>
+          </div>
+        </div>
+        <div class="rightlowerpart">
+          <div class="rightleftside">
+            <div>
+              <h3 class="chartHeading">Cash flow Analysis</h3>
+            </div>
+            <canvas id="myChart"></canvas>
+          </div>
+          <div class="rightrightside">
+            <div class="rrspt1">
+              <h2 class="rrspt1heading">Preferences</h2>
+            </div>
+            <div class="modeContainer">          
+                <div class="light">
+                      <span class="lmline">Light mode</span>
+                      <i id="sun" class="ri-sun-fill"></i>                  
+                </div>
+            </div>
+            <div class="resetDataContainer">
+              <i id="trash" class="fa-solid fa-trash"></i>
+              <h3 class="rdcHeading">Reset all Data</h3>
+            </div>
+          </div>
+          <div class="rightlowerside">
+            <h3>All Transactions</h3>
+            <div class="inputContainer">
+              <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchTask" type="text" placeholder="Search transactions..."/>
+              </div>
+              <div  class="selectContains">
+                <select id="searchingType" name="select" id="">
+                  <option value="alltype">All types</option>
+                  <option value="Income">Income only</option>
+                  <option value="Expense">Expense only</option>
+                </select>
+              </div>
+            </div>
+            <div class="tableContainer">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>DESCRIPTION</th>
+                    <th>CATEGORY</th>
+                    <th>AMOUNT</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="transactiontable">
+                  
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="settingSection">
+        <div class="settingHeadingContainer">
+          <h1 class="settingHeading">Settings</h1>
+          <p class="settingpara">
+            Manage your account profile and app formatting.
+          </p>
+        </div>
+        <div class="settingCard">
+          <div class="profile">
+            <h2>Profile Details</h2>
+          </div>
+          <div class="settingmid">
+            <div class="profilename">
+              <label for="">Full Name</label>
+              <input id="profilenameInput" type="text" placeholder="" />
+            </div>
+            <div class="currency">
+              <label for="">Primary currency</label>
+              <select name="" id="saveCurrency">
+                <option value="USD ($)">USD ($)</option>
+                <option value="INR (₹)">INR (₹)</option>
+                <option value="EUR (€)">EUR (€)</option>
+                <option value="JPY (¥)">JPY (¥)</option>
+                <option value="GBP (£)">GBP (£)</option>
+              </select>
+            </div>
+          </div>
+          <div class="savechanges">
+            <button id="saveChangeBtn">Save Changes</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <div class="addtransaction">
+    <div class="formtransaction">
+      <div class="headingandclose">
+        <h3>Add Transaction</h3>
+        <i class="fa-solid fa-x closeForm"></i>
+      </div>
+      <form id="transactionDetail">
+        <div class="moneyType">
+          <label for="">Type</label>
+          <select name="" id="addtransactionselect">
+            <option value="">Expense</option>
+            <option value="">Income</option>
+          </select>
+        </div>
+        <div class="transactionDesc">
+          <label for="">Description</label>
+          <input type="text" placeholder="e.g.Car,phone,Amazon" required />
+        </div>
+        <div class="amountdateCon">
+          <div class="transactionAmount">
+            <label for="">Amount</label>
+            <input type="number" placeholder="0" required/>
+          </div>
+          <div class="dateContainer">
+            <label for="">Date</label>
+            <input type="date" required />
+          </div>
+        </div>
+        <div class="categoryMoney">
+          <label for="">Category</label>
+          <select id="txCategory" required="">
+            <option value="" disabled="" selected="">
+              Select a category
+            </option>
+            <option value="Food &amp; Dining">Food &amp; Dining</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Recharge &amp; Bills">Recharge &amp; Bills</option>
+            <option value="Petrol &amp; Auto">Petrol &amp; Auto</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Salary">Salary</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Business">Business</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <button class="transactionBtn">Save Transaction</button>
+      </form>
+    </div>
+  </div>
+  <div class="edittransaction">
+    <div class="editformtransaction">
+      <div class="editheadingandclose">
+        <h3>Edit Transaction</h3>
+        <i class="fa-solid fa-x closeEditForm"></i>
+      </div>
+      <form id="edittransactionDetail">
+        <div class="editmoneyType">
+          <label for="">Type</label>
+          <select name="" id="edittransactionselect">
+            <option value="Expense">Expense</option>
+            <option value="Income">Income</option>
+          </select>
+        </div>
+        <div class="edittransactionDesc">
+          <label for="">Description</label>
+          <input id="descriptionInput" type="text" placeholder="e.g.Car,phone,Amazon" required />
+        </div>
+        <div class="editamountdateCon">
+          <div class="edittransactionAmount">
+            <label for="">Amount</label>
+            <input id="amountInput" type="number" placeholder="0" required/>
+          </div>
+          <div class="editdateContainer">
+            <label for="">Date</label>
+            <input id="dateInput" type="date" required />
+          </div>
+        </div>
+        <div class="editcategoryMoney">
+          <label for="">Category</label>
+          <select id="edittxCategory" required="">
+            <option value="" disabled="" selected="">
+              Select a category
+            </option>
+            <option value="Food &amp; Dining">Food &amp; Dining</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Recharge &amp; Bills">Recharge &amp; Bills</option>
+            <option value="Petrol &amp; Auto">Petrol &amp; Auto</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Salary">Salary</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Business">Business</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <button class="edittransactionBtn">Save Transaction</button>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./script.js"></script>
+</body>
+
+</html>
